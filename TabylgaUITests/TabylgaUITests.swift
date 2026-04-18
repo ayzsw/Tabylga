@@ -1,13 +1,13 @@
 //
-//  Muras_2UITests.swift
-//  Muras_2UITests
+//  TabylgaUITests.swift
+//  TabylgaUITests
 //
 //  Created by Аяз on 18/4/26.
 //
 
 import XCTest
 
-final class Muras_2UITests: XCTestCase {
+final class TabylgaUITests: XCTestCase {
 
     override func setUpWithError() throws {
         // Put setup code here. This method is called before the invocation of each test method in the class.

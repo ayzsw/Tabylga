@@ -1,13 +1,13 @@
 //
-//  Muras_2UITestsLaunchTests.swift
-//  Muras_2UITests
+//  TabylgaUITestsLaunchTests.swift
+//  TabylgaUITests
 //
 //  Created by Аяз on 18/4/26.
 //
 
 import XCTest
 
-final class Muras_2UITestsLaunchTests: XCTestCase {
+final class TabylgaUITestsLaunchTests: XCTestCase {
 
     override class var runsForEachTargetApplicationUIConfiguration: Bool {
         true
