@@ -17,7 +17,7 @@ struct MainTabView: View {
             .transition(.opacity)
             .animation(.easeInOut(duration: 0.25), value: appViewModel.selectedTabIndex)
 
-            GlassTabBar(selectedIndex: $appViewModel.selectedTabIndex)
+            GlassTabBar(selectedIndex: $appViewModel.selectedTabIndex, loc: appViewModel.loc)
                 .padding(.horizontal, 24)
                 .padding(.bottom, 8)
         }
@@ -27,12 +27,15 @@ struct MainTabView: View {
 
 struct GlassTabBar: View {
     @Binding var selectedIndex: Int
+    let loc: AppStrings
 
-    private let items: [(icon: String, label: String)] = [
-        ("house.fill", "Home"),
-        ("map.fill", "Trip"),
-        ("person.fill", "Totem")
-    ]
+    private var items: [(icon: String, label: String)] {
+        [
+            ("house.fill", loc.homeTab),
+            ("map.fill", loc.tripTab),
+            ("person.fill", loc.totemTab)
+        ]
+    }
 
     var body: some View {
         HStack(spacing: 0) {
@@ -46,12 +49,11 @@ struct GlassTabBar: View {
                         selectedIndex = index
                     }
                 }
-                .frame(maxWidth: .infinity)
             }
         }
         .padding(.horizontal, 10)
         .padding(.vertical, 10)
-        .deepGlass(cornerRadius: 28)
+        .glassCard(cornerRadius: 32)
         .softGlow(color: AppTheme.neonEmber.opacity(0.25), radius: 16)
     }
 }

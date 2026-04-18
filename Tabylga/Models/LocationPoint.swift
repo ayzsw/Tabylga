@@ -13,6 +13,10 @@ struct LocationPoint: Identifiable, Hashable {
     let badgeSymbol: String
     let healingProperties: [String]
 
+    func localized(for loc: AppStrings) -> LocalizedLocation? {
+        loc.routes.flatMap { $0.locations }.first(where: { $0.id == name.lowercased().replacingOccurrences(of: " ", with: "-") })
+    }
+
     static func == (lhs: LocationPoint, rhs: LocationPoint) -> Bool { lhs.id == rhs.id }
     func hash(into hasher: inout Hasher) { hasher.combine(id) }
 }

@@ -27,12 +27,12 @@
 		8F90F7122F93A81500A9AB06 /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F90F8122F93A81500A9AB06 /* SplashView.swift */; };
 		8F90F7132F93A81500A9AB06 /* HomeFeedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F90F8132F93A81500A9AB06 /* HomeFeedView.swift */; };
 		8F90F7142F93A81500A9AB06 /* Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F90F8142F93A81500A9AB06 /* Localization.swift */; };
-		8F90F7202F93A81500A9AB06 /* InitialSetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F90F8202F93A81500A9AB06 /* InitialSetupView.swift */; };
 		8F90F7152F93A81500A9AB06 /* MapNavigationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F90F8152F93A81500A9AB06 /* MapNavigationView.swift */; };
 		8F90F7162F93A81500A9AB06 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8F90F8162F93A81500A9AB06 /* Assets.xcassets */; };
 		8F90F7172F93A81500A9AB06 /* TabylgaTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F90F8172F93A81500A9AB06 /* TabylgaTests.swift */; };
 		8F90F7182F93A81500A9AB06 /* TabylgaUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F90F8182F93A81500A9AB06 /* TabylgaUITests.swift */; };
 		8F90F7192F93A81500A9AB06 /* TabylgaUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F90F8192F93A81500A9AB06 /* TabylgaUITestsLaunchTests.swift */; };
+		8F90F7202F93A81500A9AB06 /* InitialSetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F90F8202F93A81500A9AB06 /* InitialSetupView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -76,16 +76,13 @@
 		8F90F8122F93A81500A9AB06 /* SplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashView.swift; sourceTree = "<group>"; };
 		8F90F8132F93A81500A9AB06 /* HomeFeedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeFeedView.swift; sourceTree = "<group>"; };
 		8F90F8142F93A81500A9AB06 /* Localization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Localization.swift; sourceTree = "<group>"; };
-		8F90F8202F93A81500A9AB06 /* InitialSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InitialSetupView.swift; sourceTree = "<group>"; };
 		8F90F8152F93A81500A9AB06 /* MapNavigationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapNavigationView.swift; sourceTree = "<group>"; };
 		8F90F8162F93A81500A9AB06 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		8F90F8172F93A81500A9AB06 /* TabylgaTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabylgaTests.swift; sourceTree = "<group>"; };
 		8F90F8182F93A81500A9AB06 /* TabylgaUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabylgaUITests.swift; sourceTree = "<group>"; };
 		8F90F8192F93A81500A9AB06 /* TabylgaUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabylgaUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		8F90F8202F93A81500A9AB06 /* InitialSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InitialSetupView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
-
-/* Begin PBXFileSystemSynchronizedRootGroup section */
-/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		8F90F3A22F93A81500A9AB06 /* Frameworks */ = {
@@ -145,6 +142,23 @@
 			path = Tabylga;
 			sourceTree = "<group>";
 		};
+		8F90F3B52F93A81700A9AB06 /* TabylgaTests */ = {
+			isa = PBXGroup;
+			children = (
+				8F90F8172F93A81500A9AB06 /* TabylgaTests.swift */,
+			);
+			path = TabylgaTests;
+			sourceTree = "<group>";
+		};
+		8F90F3BF2F93A81800A9AB06 /* TabylgaUITests */ = {
+			isa = PBXGroup;
+			children = (
+				8F90F8182F93A81500A9AB06 /* TabylgaUITests.swift */,
+				8F90F8192F93A81500A9AB06 /* TabylgaUITestsLaunchTests.swift */,
+			);
+			path = TabylgaUITests;
+			sourceTree = "<group>";
+		};
 		8F90F9012F93A81500A9AB06 /* App */ = {
 			isa = PBXGroup;
 			children = (
@@ -200,23 +214,6 @@
 				8F90F8122F93A81500A9AB06 /* SplashView.swift */,
 			);
 			path = Views;
-			sourceTree = "<group>";
-		};
-		8F90F3B52F93A81700A9AB06 /* TabylgaTests */ = {
-			isa = PBXGroup;
-			children = (
-				8F90F8172F93A81500A9AB06 /* TabylgaTests.swift */,
-			);
-			path = TabylgaTests;
-			sourceTree = "<group>";
-		};
-		8F90F3BF2F93A81800A9AB06 /* TabylgaUITests */ = {
-			isa = PBXGroup;
-			children = (
-				8F90F8182F93A81500A9AB06 /* TabylgaUITests.swift */,
-				8F90F8192F93A81500A9AB06 /* TabylgaUITestsLaunchTests.swift */,
-			);
-			path = TabylgaUITests;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -554,7 +551,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.ayaz.Tabylga";
+				PRODUCT_BUNDLE_IDENTIFIER = com.ayaz.Tabylga;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -586,7 +583,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.ayaz.Tabylga";
+				PRODUCT_BUNDLE_IDENTIFIER = com.ayaz.Tabylga;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -608,7 +605,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.ayaz.TabylgaTests";
+				PRODUCT_BUNDLE_IDENTIFIER = com.ayaz.TabylgaTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -630,7 +627,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.ayaz.TabylgaTests";
+				PRODUCT_BUNDLE_IDENTIFIER = com.ayaz.TabylgaTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -650,7 +647,7 @@
 				DEVELOPMENT_TEAM = 9DNC7L5K9Q;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.ayaz.TabylgaUITests";
+				PRODUCT_BUNDLE_IDENTIFIER = com.ayaz.TabylgaUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -670,7 +667,7 @@
 				DEVELOPMENT_TEAM = 9DNC7L5K9Q;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.ayaz.TabylgaUITests";
+				PRODUCT_BUNDLE_IDENTIFIER = com.ayaz.TabylgaUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;

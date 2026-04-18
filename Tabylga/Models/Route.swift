@@ -55,6 +55,10 @@ struct Route: Identifiable, Hashable {
     let legend: String
     let locations: [LocationPoint]
 
+    func localized(for loc: AppStrings) -> LocalizedRoute? {
+        loc.routes.first(where: { $0.id == title.lowercased().replacingOccurrences(of: " ", with: "-").replacingOccurrences(of: "mysteries-of-", with: "") })
+    }
+
     var centerCoordinate: CLLocationCoordinate2D {
         guard !locations.isEmpty else {
             return CLLocationCoordinate2D(latitude: 42.87, longitude: 74.59)

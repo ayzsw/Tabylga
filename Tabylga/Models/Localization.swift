@@ -39,6 +39,8 @@ struct AppStrings {
     let celestialEventLabel: String
     let seasonalActivity: String
     let nomadicWisdom: String
+    let traditionalCycle: String
+    let daysLabel: String
     
     // Trip
     let searchPlaceholder: String
@@ -73,6 +75,63 @@ struct AppStrings {
     let keyLocations: String
     let startTrip: String
     let allRoutes: String
+    
+    // Check-in
+    let nameMeaning: String
+    let culturalLegend: String
+    let healingProperties: String
+    let claimed: String
+    let claimBadge: String
+    
+    // Tab Bar
+    let homeTab: String
+    let tripTab: String
+    let totemTab: String
+    
+    // Profile
+    let lvl: String
+    let totem: String
+    let ascentToLvl: String
+    let journeys: String
+    let badges: String
+    let kmTraced: String
+    let legendaryShowcase: String
+    let rarity: String
+    let era: String
+    let holders: String
+    let achievements: String
+    let rarityLegendary: String
+    let rarityRare: String
+    let rarityCommon: String
+    
+    // Data (Localized content for routes/locations)
+    let routes: [LocalizedRoute]
+    let months: [LocalizedMonth]
+}
+
+struct LocalizedRoute {
+    let id: String // Key to match
+    let title: String
+    let subtitle: String
+    let legend: String
+    let locations: [LocalizedLocation]
+}
+
+struct LocalizedLocation {
+    let id: String // Key to match
+    let name: String
+    let nameMeaning: String
+    let shortSummary: String
+    let culturalLegend: String
+    let heritageEra: String
+    let healingProperties: [String]
+}
+
+struct LocalizedMonth {
+    let id: String
+    let traditionalMeaning: String
+    let celestialEvent: String
+    let seasonalActivity: String
 }
 
 enum Localization {
@@ -111,8 +170,10 @@ enum Localization {
                 celestialEventLabel: "Celestial Event",
                 seasonalActivity: "Seasonal Activity",
                 nomadicWisdom: "Nomadic Wisdom",
+                traditionalCycle: "Traditional Cycle",
+                daysLabel: "Days",
                 searchPlaceholder: "Search the steppe...",
-                nearestRouteBanner: "Это самый близкий маршрут",
+                nearestRouteBanner: "This is the nearest route",
                 selectedLocation: "SELECTED LOCATION",
                 crowsDistance: "crow's distance",
                 details: "Details",
@@ -126,7 +187,7 @@ enum Localization {
                 newHeritageSite: "New Heritage Site",
                 discoveryDesc: "Have you found an unexplored historical site? Describe it and share its coordinates with the Tabylga keepers.",
                 description: "DESCRIPTION",
-                geolocation: "GEOLOCATION / COORDINATES",
+                geolocation: "MaMa GEOLOCATION / COORDINATES",
                 photos: "PHOTOS",
                 add: "Add",
                 sendToKeepers: "Send to Keepers",
@@ -138,7 +199,42 @@ enum Localization {
                 routeLegend: "ROUTE LEGEND",
                 keyLocations: "KEY LOCATIONS",
                 startTrip: "Start This Trip",
-                allRoutes: "ALL ROUTES"
+                allRoutes: "ALL ROUTES",
+                nameMeaning: "NAME MEANING",
+                culturalLegend: "CULTURAL LEGEND",
+                healingProperties: "HEALING PROPERTIES",
+                claimed: "Badge Claimed",
+                claimBadge: "Claim Badge",
+                homeTab: "Home",
+                tripTab: "Trip",
+                totemTab: "Totem",
+                lvl: "LVL",
+                totem: "TOTEM",
+                ascentToLvl: "ASCENT TO LVL",
+                journeys: "Journeys",
+                badges: "Badges",
+                kmTraced: "Km traced",
+                legendaryShowcase: "LEGENDARY SHOWCASE",
+                rarity: "Rarity",
+                era: "Era",
+                holders: "Holders",
+                achievements: "ACHIEVEMENTS",
+                rarityLegendary: "Legendary",
+                rarityRare: "Rare",
+                rarityCommon: "Common",
+                routes: [
+                    LocalizedRoute(
+                        id: "issyk-kul",
+                        title: "Mysteries of Issyk-Kul",
+                        subtitle: "From the Morning Star to the Mother Deer",
+                        legend: "A circuit of the warm lake that never freezes — tracing the arc from the Iron Age stone gallery of Cholpon-Ata to the labyrinth springs of Manjyly-Ata.",
+                        locations: [
+                            LocalizedLocation(id: "cholpon-ata", name: "Cholpon-Ata", nameMeaning: "Father of the Morning Star (Venus)", shortSummary: "Iron Age petroglyph sanctuary", culturalLegend: "An open-air stone sanctuary of the Saka-Scythian nomads.", heritageEra: "Iron Age", healingProperties: ["Vision", "Orientation"]),
+                            LocalizedLocation(id: "manjyly-ata", name: "Manjyly-Ata", nameMeaning: "Father Manjyly", shortSummary: "Sacred valley of healing springs", culturalLegend: "A valley of stone labyrinths and natural springs.", heritageEra: "Medieval", healingProperties: ["Healing", "Clarity"])
+                        ]
+                    )
+                ],
+                months: [] // Months can be added here or kept in MockData with localized fields
             )
         case .russian:
             return AppStrings(
@@ -173,6 +269,8 @@ enum Localization {
                 celestialEventLabel: "Небесное событие",
                 seasonalActivity: "Сезонное занятие",
                 nomadicWisdom: "Мудрость предков",
+                traditionalCycle: "Традиционный цикл",
+                daysLabel: "дн.",
                 searchPlaceholder: "Поиск в степи...",
                 nearestRouteBanner: "Это самый близкий маршрут",
                 selectedLocation: "ВЫБРАННОЕ МЕСТО",
@@ -200,7 +298,42 @@ enum Localization {
                 routeLegend: "ЛЕГЕНДА МАРШРУТА",
                 keyLocations: "КЛЮЧЕВЫЕ МЕСТА",
                 startTrip: "Начать это путешествие",
-                allRoutes: "ВСЕ МАРШРУТЫ"
+                allRoutes: "ВСЕ МАРШРУТЫ",
+                nameMeaning: "ЗНАЧЕНИЕ ИМЕНИ",
+                culturalLegend: "КУЛЬТУРНАЯ ЛЕГЕНДА",
+                healingProperties: "ЛЕЧЕБНЫЕ СВОЙСТВА",
+                claimed: "Печать получена",
+                claimBadge: "Получить печать",
+                homeTab: "Главная",
+                tripTab: "Поездка",
+                totemTab: "Тотем",
+                lvl: "УР",
+                totem: "ТОТЕМ",
+                ascentToLvl: "ПУТЬ К УР",
+                journeys: "Поездки",
+                badges: "Печати",
+                kmTraced: "Км пройдено",
+                legendaryShowcase: "ЛЕГЕНДАРНАЯ ВИТРИНА",
+                rarity: "Редкость",
+                era: "Эпоха",
+                holders: "Владельцы",
+                achievements: "ДОСТИЖЕНИЯ",
+                rarityLegendary: "Легендарный",
+                rarityRare: "Редкий",
+                rarityCommon: "Обычный",
+                routes: [
+                    LocalizedRoute(
+                        id: "issyk-kul",
+                        title: "Тайны Иссык-Куля",
+                        subtitle: "От Утренней Звезды до Матери-Оленихи",
+                        legend: "Круг вокруг теплого озера, которое никогда не замерзает — от галереи петроглифов Чолпон-Аты до источников Манжылы-Ата.",
+                        locations: [
+                            LocalizedLocation(id: "cholpon-ata", name: "Чолпон-Ата", nameMeaning: "Отец Утренней Звезды (Венеры)", shortSummary: "Святилище петроглифов железного века", culturalLegend: "Каменное святилище под открытым небом кочевников сака-скифов.", heritageEra: "Железный век", healingProperties: ["Видение", "Ориентация"]),
+                            LocalizedLocation(id: "manjyly-ata", name: "Манжылы-Ата", nameMeaning: "Отец Манжылы", shortSummary: "Священная долина лечебных источников", culturalLegend: "Долина каменных лабиринтов и природных источников.", heritageEra: "Средневековье", healingProperties: ["Исцеление", "Ясность"])
+                        ]
+                    )
+                ],
+                months: []
             )
         case .kyrgyz:
             return AppStrings(
@@ -235,6 +368,8 @@ enum Localization {
                 celestialEventLabel: "Асман окуясы",
                 seasonalActivity: "Мезгилдик аракет",
                 nomadicWisdom: "Көчмөн акылмандыгы",
+                traditionalCycle: "Салттуу цикл",
+                daysLabel: "күн",
                 searchPlaceholder: "Талаадан издөө...",
                 nearestRouteBanner: "Бул эң жакын маршрут",
                 selectedLocation: "ТАНДАЛГАН ЖЕР",
@@ -262,7 +397,42 @@ enum Localization {
                 routeLegend: "МАРШРУТ ЛЕГЕНДАСЫ",
                 keyLocations: "НЕГИЗГИ ЖЕРЛЕР",
                 startTrip: "Саякатты баштоо",
-                allRoutes: "БАРДЫК МАРШРУТТАР"
+                allRoutes: "БАРДЫК МАРШРУТТАР",
+                nameMeaning: "ЫСЫМДЫН МААНИСИ",
+                culturalLegend: "МАДАНИЙ УЛАМЫШ",
+                healingProperties: "ДАРЫЛЫК КАСИЕТТЕРИ",
+                claimed: "Мөөр алынды",
+                claimBadge: "Мөөрдү алуу",
+                homeTab: "Башкы",
+                tripTab: "Саякат",
+                totemTab: "Тотем",
+                lvl: "ДЕҢГЭЭЛ",
+                totem: "ТОТЕМ",
+                ascentToLvl: "КӨТӨРҮЛҮҮ",
+                journeys: "Саякаттар",
+                badges: "Мөөрлөр",
+                kmTraced: "Км басылды",
+                legendaryShowcase: "ЛЕГЕНДАРЛУУ КӨРГӨЗМӨ",
+                rarity: "Сейректиги",
+                era: "Доору",
+                holders: "Ээлери",
+                achievements: "ЖЕТИШКЕНДИКТЕР",
+                rarityLegendary: "Легендарлуу",
+                rarityRare: "Сейрек",
+                rarityCommon: "Жөнөкөй",
+                routes: [
+                    LocalizedRoute(
+                        id: "issyk-kul",
+                        title: "Ысык-Көлдүн сырлары",
+                        subtitle: "Чолпон Жылдыздан Бугу Энеге чейин",
+                        legend: "Эч качан тоңбогон жылуу көлдүн айланасы — Чолпон-Атанын таш галереясынан Манжылы-Атанын булактарына чейин.",
+                        locations: [
+                            LocalizedLocation(id: "cholpon-ata", name: "Чолпон-Ата", nameMeaning: "Таңкы жылдыздын атасы (Венера)", shortSummary: "Темир доорунун петроглифтер ыйык жайы", culturalLegend: "Сака-скиф көчмөндөрүнүн ачык асман алдындагы таш храмы.", heritageEra: "Темир доору", healingProperties: ["Көрүү", "Багыт алуу"]),
+                            LocalizedLocation(id: "manjyly-ata", name: "Манжылы-Ата", nameMeaning: "Манжылы ата", shortSummary: "Дарылоочу булактардын ыйык өрөөнү", culturalLegend: "Таш лабиринттери жана табигый булактар өрөөнү.", heritageEra: "Орто кылымдар", healingProperties: ["Айыгуу", "Тазаруу"])
+                        ]
+                    )
+                ],
+                months: []
             )
         }
     }

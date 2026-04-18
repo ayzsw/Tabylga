@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct ProfileGamificationView: View {
+    @Environment(AppViewModel.self) var appViewModel: AppViewModel
     @State private var viewModel = ProfileViewModel()
 
     private let gridColumns = [
@@ -44,7 +45,7 @@ struct ProfileGamificationView: View {
             .addNeonGlow(color: AppTheme.neonEmber, radius: 16, intensity: 0.9)
 
             VStack(alignment: .leading, spacing: 4) {
-                Text("LVL \(viewModel.profile.levelNumber) · TOTEM: \(viewModel.profile.totem.uppercased())")
+                Text("\(appViewModel.loc.lvl) \(viewModel.profile.levelNumber) · \(appViewModel.loc.totem): \(viewModel.profile.totem.uppercased())")
                     .font(.system(size: 10, weight: .bold))
                     .kerning(2)
                     .foregroundStyle(AppTheme.heritageGold)
@@ -71,7 +72,7 @@ struct ProfileGamificationView: View {
     private var xpProgress: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Text("ASCENT TO LVL \(viewModel.profile.levelNumber + 1)")
+                Text("\(appViewModel.loc.ascentToLvl) \(viewModel.profile.levelNumber + 1)")
                     .font(.system(size: 10, weight: .bold))
                     .kerning(3)
                     .foregroundStyle(AppTheme.neonEmber)
@@ -99,9 +100,9 @@ struct ProfileGamificationView: View {
 
     private var statsRow: some View {
         HStack(spacing: 12) {
-            StatTile(value: "\(viewModel.profile.journeysCompleted)", label: "Journeys", icon: "map.fill", tint: AppTheme.neonEmber)
-            StatTile(value: "\(viewModel.profile.badgesCollected)", label: "Badges", icon: "rosette", tint: AppTheme.heritageGold)
-            StatTile(value: "\(viewModel.profile.kilometersTraced)", label: "Km traced", icon: "figure.walk", tint: AppTheme.neonEmber)
+            StatTile(value: "\(viewModel.profile.journeysCompleted)", label: appViewModel.loc.journeys, icon: "map.fill", tint: AppTheme.neonEmber)
+            StatTile(value: "\(viewModel.profile.badgesCollected)", label: appViewModel.loc.badges, icon: "rosette", tint: AppTheme.heritageGold)
+            StatTile(value: "\(viewModel.profile.kilometersTraced)", label: appViewModel.loc.kmTraced, icon: "figure.walk", tint: AppTheme.neonEmber)
         }
     }
 
@@ -112,7 +113,7 @@ struct ProfileGamificationView: View {
                     .fill(AppTheme.heritageGold)
                     .frame(width: 18, height: 2)
                     .addNeonGlow(color: AppTheme.heritageGold, radius: 6, intensity: 0.6)
-                Text("LEGENDARY SHOWCASE")
+                Text(appViewModel.loc.legendaryShowcase)
                     .font(.caption)
                     .kerning(3)
                     .foregroundStyle(AppTheme.heritageGold)
@@ -163,11 +164,11 @@ struct ProfileGamificationView: View {
                 .padding(.bottom, 18)
 
                 HStack(spacing: 24) {
-                    BadgeStat(label: "Rarity", value: "Legendary", tint: AppTheme.neonEmber)
+                    BadgeStat(label: appViewModel.loc.rarity, value: appViewModel.loc.rarityLegendary, tint: AppTheme.neonEmber)
                     Rectangle().fill(AppTheme.glassStroke).frame(width: 1, height: 26)
-                    BadgeStat(label: "Era", value: "2000 BCE", tint: AppTheme.heritageGold)
+                    BadgeStat(label: appViewModel.loc.era, value: "2000 BCE", tint: AppTheme.heritageGold)
                     Rectangle().fill(AppTheme.glassStroke).frame(width: 1, height: 26)
-                    BadgeStat(label: "Holders", value: "1.2k", tint: AppTheme.textSecondary)
+                    BadgeStat(label: appViewModel.loc.holders, value: "1.2k", tint: AppTheme.textSecondary)
                 }
                 .padding(.bottom, 18)
             }
@@ -184,7 +185,7 @@ struct ProfileGamificationView: View {
                     Rectangle()
                         .fill(AppTheme.neonEmber)
                         .frame(width: 18, height: 2)
-                    Text("ACHIEVEMENTS")
+                    Text(appViewModel.loc.achievements)
                         .font(.caption)
                         .kerning(3)
                         .foregroundStyle(AppTheme.neonEmber)
@@ -197,64 +198,30 @@ struct ProfileGamificationView: View {
 
             LazyVGrid(columns: gridColumns, spacing: 14) {
                 ForEach(viewModel.achievements) { achievement in
-                    AchievementTile(achievement: achievement)
+                    AchievementTile(achievement: achievement, loc: appViewModel.loc)
                 }
             }
         }
     }
 }
 
-private struct StatTile: View {
-    let value: String
-    let label: String
-    let icon: String
-    let tint: Color
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Image(systemName: icon)
-                .font(.system(size: 14, weight: .bold))
-                .foregroundStyle(tint)
-            Text(value)
-                .font(.system(size: 24, weight: .heavy, design: .rounded))
-                .foregroundStyle(AppTheme.textPrimary)
-            Text(label.uppercased())
-                .font(.system(size: 9, weight: .bold))
-                .kerning(2)
-                .foregroundStyle(AppTheme.textTertiary)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(14)
-        .glassCard(cornerRadius: 16)
-    }
-}
-
-private struct BadgeStat: View {
-    let label: String
-    let value: String
-    let tint: Color
-
-    var body: some View {
-        VStack(spacing: 2) {
-            Text(label.uppercased())
-                .font(.system(size: 8, weight: .bold))
-                .kerning(1.5)
-                .foregroundStyle(AppTheme.textTertiary)
-            Text(value)
-                .font(.system(size: 12, weight: .bold, design: .rounded))
-                .foregroundStyle(tint)
-        }
-    }
-}
-
 private struct AchievementTile: View {
     let achievement: Achievement
+    let loc: AppStrings
 
     private var tint: Color {
         switch achievement.rarity {
         case .legendary: return AppTheme.heritageGold
         case .rare: return AppTheme.neonEmber
         case .common: return AppTheme.textSecondary
+        }
+    }
+    
+    private var rarityLabel: String {
+        switch achievement.rarity {
+        case .legendary: return loc.rarityLegendary
+        case .rare: return loc.rarityRare
+        case .common: return loc.rarityCommon
         }
     }
 
@@ -298,7 +265,7 @@ private struct AchievementTile: View {
                 .lineLimit(2)
                 .fixedSize(horizontal: false, vertical: true)
 
-            Text(achievement.rarity.label.uppercased())
+            Text(rarityLabel.uppercased())
                 .font(.system(size: 8, weight: .black))
                 .kerning(1.2)
                 .foregroundStyle(tint.opacity(achievement.isUnlocked ? 1.0 : 0.5))
@@ -308,7 +275,51 @@ private struct AchievementTile: View {
         .glassCard(cornerRadius: 16)
     }
 }
+//MARK: - StatTile, BadgeStat kept as is but using localized labels passed from parent...
+struct StatTile: View {
+    let value: String
+    let label: String
+    let icon: String
+    let tint: Color
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Image(systemName: icon)
+                .font(.system(size: 14, weight: .bold))
+                .foregroundStyle(tint)
+            Text(value)
+                .font(.system(size: 24, weight: .heavy, design: .rounded))
+                .foregroundStyle(AppTheme.textPrimary)
+            Text(label.uppercased())
+                .font(.system(size: 9, weight: .bold))
+                .kerning(2)
+                .foregroundStyle(AppTheme.textTertiary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(14)
+        .glassCard(cornerRadius: 16)
+    }
+}
+
+struct BadgeStat: View {
+    let label: String
+    let value: String
+    let tint: Color
+
+    var body: some View {
+        VStack(spacing: 2) {
+            Text(label.uppercased())
+                .font(.system(size: 8, weight: .bold))
+                .kerning(1.5)
+                .foregroundStyle(AppTheme.textTertiary)
+            Text(value)
+                .font(.system(size: 12, weight: .bold, design: .rounded))
+                .foregroundStyle(tint)
+        }
+    }
+}
 
 #Preview {
     ProfileGamificationView()
+        .environment(AppViewModel())
 }

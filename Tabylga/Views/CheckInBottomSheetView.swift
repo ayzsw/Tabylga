@@ -2,9 +2,14 @@ import SwiftUI
 
 struct CheckInBottomSheetView: View {
     let location: LocationPoint
+    @Environment(AppViewModel.self) var appViewModel: AppViewModel
     @Environment(\.dismiss) private var dismiss
     @State private var isClaimed: Bool = false
     @State private var showConfetti: Bool = false
+
+    private var locLoc: LocalizedLocation? {
+        location.localized(for: appViewModel.loc)
+    }
 
     var body: some View {
         ZStack {
@@ -15,7 +20,7 @@ struct CheckInBottomSheetView: View {
                     header
                     meaningBlock
                     legendBlock
-                    if !location.healingProperties.isEmpty {
+                    if !(locLoc?.healingProperties ?? location.healingProperties).isEmpty {
                         healingBlock
                     }
                     claimButton
@@ -48,11 +53,11 @@ struct CheckInBottomSheetView: View {
                 .addNeonGlow(color: AppTheme.neonEmber, radius: 16, intensity: 0.8)
 
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(location.heritageEra.uppercased())
+                    Text((locLoc?.heritageEra ?? location.heritageEra).uppercased())
                         .font(.system(size: 10, weight: .bold))
                         .kerning(2)
                         .foregroundStyle(AppTheme.heritageGold)
-                    Text(location.name)
+                    Text(locLoc?.name ?? location.name)
                         .font(.system(size: 26, weight: .heavy, design: .serif))
                         .foregroundStyle(AppTheme.textPrimary)
                 }
@@ -67,11 +72,11 @@ struct CheckInBottomSheetView: View {
 
     private var meaningBlock: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("NAME MEANING")
+            Text(appViewModel.loc.nameMeaning)
                 .font(.system(size: 10, weight: .bold))
                 .kerning(3)
                 .foregroundStyle(AppTheme.neonEmber)
-            Text(location.nameMeaning)
+            Text(locLoc?.nameMeaning ?? location.nameMeaning)
                 .font(.system(size: 16, weight: .medium, design: .serif))
                 .italic()
                 .foregroundStyle(AppTheme.textPrimary)
@@ -88,12 +93,12 @@ struct CheckInBottomSheetView: View {
                 Image(systemName: "book.closed.fill")
                     .font(.system(size: 12, weight: .bold))
                     .foregroundStyle(AppTheme.heritageGold)
-                Text("CULTURAL LEGEND")
+                Text(appViewModel.loc.culturalLegend)
                     .font(.system(size: 10, weight: .bold))
                     .kerning(3)
                     .foregroundStyle(AppTheme.heritageGold)
             }
-            Text(location.culturalLegend)
+            Text(locLoc?.culturalLegend ?? location.culturalLegend)
                 .font(.callout)
                 .foregroundStyle(AppTheme.textSecondary)
                 .lineSpacing(4)
@@ -109,13 +114,13 @@ struct CheckInBottomSheetView: View {
                 Image(systemName: "leaf.fill")
                     .font(.system(size: 12, weight: .bold))
                     .foregroundStyle(AppTheme.neonEmber)
-                Text("HEALING PROPERTIES")
+                Text(appViewModel.loc.healingProperties)
                     .font(.system(size: 10, weight: .bold))
                     .kerning(3)
                     .foregroundStyle(AppTheme.neonEmber)
             }
             FlowLayout(spacing: 8) {
-                ForEach(location.healingProperties, id: \.self) { prop in
+                ForEach(locLoc?.healingProperties ?? location.healingProperties, id: \.self) { prop in
                     Text(prop)
                         .font(.system(size: 12, weight: .semibold))
                         .foregroundStyle(AppTheme.textPrimary)
@@ -147,7 +152,7 @@ struct CheckInBottomSheetView: View {
             HStack(spacing: 12) {
                 Image(systemName: isClaimed ? "checkmark.seal.fill" : "flame.fill")
                     .font(.system(size: 18, weight: .black))
-                Text(isClaimed ? "Petroglyph Claimed" : "Claim Petroglyph Badge")
+                Text(isClaimed ? appViewModel.loc.claimed : appViewModel.loc.claimBadge)
                     .font(.system(size: 17, weight: .heavy, design: .rounded))
                     .kerning(1)
                 Spacer()
@@ -247,4 +252,5 @@ private struct GlowBurst: View {
 
 #Preview {
     CheckInBottomSheetView(location: MockData.manjylyAta)
+        .environment(AppViewModel())
 }
